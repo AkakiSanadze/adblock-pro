@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "AdBlock Pro",
+  "version": "1.0.0",
+  "description": "High-performance ad blocker with advanced protection",
+  
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "activeTab",
+    "tabs",
+    "contextMenus",
+    "alarms"
+  ],
+  
+  "host_permissions": ["<all_urls>"],
+  
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "main-ads",
+        "enabled": true,
+        "path": "rules/static/main-ads.json"
+      },
+      {
+        "id": "trackers",
+        "enabled": true,
+        "path": "rules/static/trackers.json"
+      },
+      {
+        "id": "annoyances",
+        "enabled": true,
+        "path": "rules/static/annoyances.json"
+      },
+      {
+        "id": "malware",
+        "enabled": true,
+        "path": "rules/static/malware.json"
+      }
+    ]
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content-script.js"],
+      "css": ["assets/styles/injected-styles.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  
+  "options_page": "options/options.html",
+  
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "Open AdBlock Pro popup"
+    },
+    "toggle-protection": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      },
+      "description": "Toggle ad blocking on/off"
+    },
+    "whitelist-current-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+W",
+        "mac": "Alt+Shift+W"
+      },
+      "description": "Add current site to whitelist"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node modules (if using npm for dev dependencies)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Extension build artifacts
+*.crx
+*.pem
+dist/
+build/
+
+# Local configuration
+config.local.json
+secrets.json
+
+# Logs
+*.log

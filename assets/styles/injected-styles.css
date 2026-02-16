@@ -1,0 +1,65 @@
+/* ============================================
+   AdBlock Pro - Cosmetic Styles
+   Brave-style: Precise selectors only
+   ============================================ */
+
+/* ============================================
+   GOOGLE ADS - Known ad containers
+   ============================================ */
+
+ins.adsbygoogle,
+.adsbygoogle,
+#google_ads_iframe_container,
+.google-ad-container,
+.google-ads,
+div[id^="google_ads_iframe_"],
+div[id^="div-gpt-ad-"] {
+  display: none !important;
+}
+
+/* ============================================
+   YOUTUBE - Known ad elements only
+   ============================================ */
+
+ytd-display-ad-renderer,
+ytd-ad-slot-renderer,
+#masthead-ad,
+ytd-promoted-sparkles-web-renderer,
+ytd-banner-promo-renderer,
+ytd-mealbar-promo-renderer,
+ytd-video-display-ad-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-search-pyv-renderer,
+ytd-promoted-video-renderer,
+ytd-compact-promoted-video-renderer {
+  display: none !important;
+}
+
+/* Hide anti-adblock enforcement */
+ytd-enforcement-message-view-model {
+  display: none !important;
+}
+
+/* ============================================
+   COMMON AD NETWORKS - Precise iframes only
+   ============================================ */
+
+iframe[src*="doubleclick.net/adi/"],
+iframe[src*="doubleclick.net/pfadx/"],
+iframe[src*="googlesyndication.com/safeframe"],
+iframe[src*="googleadservices.com"],
+iframe[src*="googleads.g.doubleclick.net"] {
+  display: none !important;
+}
+
+/* ============================================
+   NATIVE ADS - Known networks
+   ============================================ */
+
+div[id^="taboola-"],
+div[class^="taboola-"],
+div[id^="outbrain_"],
+div[class*="OUTBRAIN"] {
+  display: none !important;
+}
