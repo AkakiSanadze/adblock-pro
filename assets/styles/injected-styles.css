@@ -63,3 +63,58 @@ div[id^="outbrain_"],
 div[class*="OUTBRAIN"] {
   display: none !important;
 }
+
+/* ============================================
+   YOUTUBE - Enhanced Ad Blocking (2024)
+   ============================================ */
+
+/* Video player overlays */
+.ytp-ad-player-overlay-instream-info,
+.ytp-ad-player-overlay-instream-info-section,
+.ytp-ad-module,
+.ytp-ad-overlay-slot,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay {
+  display: none !important;
+}
+
+/* New 2024 ad formats */
+ytd-in-feed-ad-layout-renderer,
+ytd-compact-promoted-video-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-banner-promo-renderer,
+ytd-mealbar-promo-renderer,
+ytd-search-pyv-renderer,
+ytd-promoted-video-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer {
+  display: none !important;
+}
+
+/* Ad attribution banners */
+.ytp-ad-player-overlay-attribution,
+.ytp-ad-overlay-attribution-container {
+  display: none !important;
+}
+
+/* Skip button containers (hide after click) */
+.ytp-ad-skip-button-container:has(button[style*="display: none"]) {
+  display: none !important;
+}
+
+/* Full-screen ad overlays */
+.ytp-ad-action-interstitial,
+.ytp-ad-action-interstitial-container {
+  display: none !important;
+}
+
+/* YouTube Shorts ads */
+ytd-shelf-renderer[is-ad],
+ytd-reel-shelf-renderer[is-ad] {
+  display: none !important;
+}
+
+/* Hide ad metadata in video lists */
+ytd-video-renderer:has([class*="ad-text"]),
+ytd-video-renderer:has([class*="sponsored"]) {
+  display: none !important;
+}

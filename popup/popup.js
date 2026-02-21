@@ -170,6 +170,14 @@
     }, 1000);
   }
 
+  // Cleanup on popup unload
+  window.addEventListener('unload', () => {
+    if (pauseTimeout) {
+      clearInterval(pauseTimeout);
+      pauseTimeout = null;
+    }
+  });
+
   // ============================================
   // Pause/Unpause Functions
   // ============================================

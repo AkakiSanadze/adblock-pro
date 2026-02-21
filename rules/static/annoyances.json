@@ -2100,21 +2100,6 @@
     }
   },
   {
-    "id": 141,
-    "priority": 3,
-    "action": {
-      "type": "block"
-    },
-    "condition": {
-      "urlFilter": "*popup*",
-      "resourceTypes": [
-        "script",
-        "stylesheet",
-        "xmlhttprequest"
-      ]
-    }
-  },
-  {
     "id": 142,
     "priority": 3,
     "action": {

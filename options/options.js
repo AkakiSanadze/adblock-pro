@@ -188,10 +188,16 @@
     else rulesetsToDisable.push('malware');
 
     try {
-      await chrome.declarativeNetRequest.updateEnabledRulesets({
-        enableRulesetIds: rulesetsToEnable,
-        disableRulesetIds: rulesetsToDisable
-      });
+      if (rulesetsToEnable.length > 0) {
+        await chrome.declarativeNetRequest.updateEnabledRulesets({
+          enableRulesetIds: rulesetsToEnable
+        });
+      }
+      if (rulesetsToDisable.length > 0) {
+        await chrome.declarativeNetRequest.updateEnabledRulesets({
+          disableRulesetIds: rulesetsToDisable
+        });
+      }
     } catch (e) {
       console.error('Failed to update rulesets:', e);
       showNotification('Failed to update blocking rules', 'error');

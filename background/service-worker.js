@@ -195,7 +195,12 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 
 // Message handler
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  handleMessage(message, sender).then(sendResponse);
+  handleMessage(message, sender)
+    .then(sendResponse)
+    .catch(err => {
+      console.error('[AdBlock Pro] Message handler error:', err);
+      sendResponse({ error: err.message });
+    });
   return true;
 });
 
