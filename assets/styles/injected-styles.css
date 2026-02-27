@@ -118,3 +118,95 @@ ytd-video-renderer:has([class*="ad-text"]),
 ytd-video-renderer:has([class*="sponsored"]) {
   display: none !important;
 }
+
+/* ============================================
+   YOUTUBE - Preventive Skip Button Handling (2024)
+   
+   We DON'T hide skip buttons with CSS because:
+   1. JS auto-click handles skipping automatically
+   2. If JS fails, user should still be able to click manually
+   3. Hiding with CSS can break JS click detection
+   
+   The CSS below is just for ad containers, not skip buttons.
+   ============================================ */
+
+/* ============================================
+   YOUTUBE - Additional Ad Container Selectors
+   ============================================ */
+
+.ytp-ad-player-overlay,
+.ytp-ad-overlay-close-button,
+.ytp-ad-overlay-close-container,
+.ytp-ad-overlay-image,
+.ytp-ad-linear-display-item,
+ytd-in-feed-ad-layout-slot-renderer {
+display: none !important;
+}
+
+/* ============================================
+ CUSTOM SKIP BUTTON (AdBlock Pro)
+ ============================================ */
+
+#adblock-pro-custom-skip-button {
+position: absolute !important;
+bottom: 12px !important;
+right: 12px !important;
+z-index: 9999 !important;
+
+/* YouTube skip button styling */
+background-color: rgba(0, 0, 0, 0.6) !important;
+border: 1px solid rgba(255, 255, 255, 0.3) !important;
+border-radius: 2px !important;
+color: #fff !important;
+font-family: "Roboto", Arial, sans-serif !important;
+font-size: 12px !important;
+font-weight: 500 !important;
+padding: 8px 16px !important;
+cursor: pointer !important;
+text-transform: uppercase !important;
+letter-spacing: 0.5px !important;
+white-space: nowrap !important;
+
+/* Transitions */
+transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease !important;
+
+/* Visibility */
+display: block !important;
+visibility: visible !important;
+opacity: 1 !important;
+}
+
+#adblock-pro-custom-skip-button:hover {
+background-color: rgba(0, 0, 0, 0.8) !important;
+border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+#adblock-pro-custom-skip-button:active {
+transform: scale(0.98) !important;
+background-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Ensure the button is visible within the video player context */
+.html5-video-container #adblock-pro-custom-skip-button,
+#movie_player #adblock-pro-custom-skip-button,
+.ytp-ad-player-overlay #adblock-pro-custom-skip-button {
+position: absolute !important;
+bottom: 12px !important;
+right: 12px !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+#adblock-pro-custom-skip-button {
+  background-color: #000 !important;
+  border-color: #fff !important;
+  border-width: 2px !important;
+}
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+#adblock-pro-custom-skip-button {
+  transition: none !important;
+}
+}
