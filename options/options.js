@@ -162,12 +162,7 @@
       }
     };
 
-    await chrome.storage.local.set({ settings });
-
-    // Update enabled rulesets based on filter settings
-    await updateRulesets();
-
-    // Show save indicator
+    await sendMessage('saveSettings', { settings });
     showNotification('Settings saved');
   }
 

@@ -2,7 +2,39 @@
 
 All notable changes to the AdBlock Pro project will be documented in this file.
 
-## [1.1.0] - 2026-02-21
+## [1.1.0] - 2026-10-24
+
+### Added
+- **YouTube Hybrid Fast-Forward & Smart Auto-Skip** (`content/content-script.js`):
+  - Detects ad playback and applies immediate 16x fast-forwarding (`video.playbackRate = 16.0`).
+  - Mutes ad audio instantly (`video.muted = true`) to prevent user interruption.
+  - Automatically advances playback time to video end (`video.currentTime = video.duration - 0.1`).
+  - Automatically restores normal playback speed and audio when regular video resumes.
+  - Enhanced native & shadow DOM skip button auto-clicker.
+  - Automatically dismisses YouTube "Ad blockers are not allowed" enforcement modals.
+- **MAIN-World Scriptlet Injection** (`content/scriptlets.js`):
+  - Injected at `document_start` into page MAIN world context (`world: "MAIN"`).
+  - Neutralizes common anti-adblock detection scripts (e.g., `window.canRunAds`, `window.isAdBlockActive`, BlockAdBlock, FuckAdBlock, Google Ad stubs).
+- **Rule Set Expansion to 24,010 Rules**:
+  - `main-ads.json`: 12,010 rules (from EasyList + essential CDN/YouTube allows).
+  - `trackers.json`: 7,500 rules (from EasyPrivacy analytics and telemetry lists).
+  - `annoyances.json`: 2,000 rules (cookie notices, newsletter traps, floating widgets).
+  - `malware.json`: 2,500 rules (scareware, crypto-miners, malicious ad servers).
+
+### Improved & Fixed
+- **Granular DNR Ruleset Synchronization** (`background/service-worker.js` & `options/options.js`):
+  - Options category toggles now directly control individual declarativeNetRequest rulesets (`main-ads`, `trackers`, `annoyances`, `malware`).
+  - `saveSettings` and `updateFilter` actions now notify background worker to update active rulesets in real time.
+- **Whitelisting Enhancement** (`background/service-worker.js`):
+  - Dual dynamic rules per whitelisted domain: `allowAllRequests` for frame sub-requests + `allow` for direct domain navigation.
+- **Performance & Production Cleanup**:
+  - Removed hundreds of repetitive debug `console.log` statements throughout content and background scripts.
+  - Replaced indiscriminate `document.body` mutation monitoring with targeted `#movie_player` container observer and event-driven video listeners.
+  - Optimized pause expiration using precision Chrome alarms (`when: timestamp`) instead of 30-second interval polling.
+- **Cosmetic Filtering Gating** (`assets/styles/injected-styles.css`):
+  - Wrapped all cosmetic hiding rules in `:root:not(.adblock-pro-disabled)` so whitelisted and paused pages immediately show proper layouts.
+
+
 
 ### Fixed
 

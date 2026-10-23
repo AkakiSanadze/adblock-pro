@@ -184,12 +184,10 @@
 
   async function pauseProtection(duration) {
     const until = duration ? Date.now() + duration : null;
-    await chrome.runtime.sendMessage({ action: 'pause', until });
+    const res = await chrome.runtime.sendMessage({ action: 'pause', until });
 
     pausedUntil = until;
-    settings.enabled = false;
-    settings.pausedUntil = until;
-    await chrome.storage.local.set({ settings });
+    settings = res || { enabled: false, pausedUntil: until };
 
     updatePausedUI();
     if (until) {
@@ -198,16 +196,14 @@
   }
 
   async function unpauseProtection() {
-    await chrome.runtime.sendMessage({ action: 'unpause' });
+    const res = await chrome.runtime.sendMessage({ action: 'unpause' });
 
     if (pauseTimeout) {
       clearInterval(pauseTimeout);
       pauseTimeout = null;
     }
     pausedUntil = null;
-    settings.enabled = true;
-    settings.pausedUntil = null;
-    await chrome.storage.local.set({ settings });
+    settings = res || { enabled: true, pausedUntil: null };
 
     updateToggleUI(true);
   }

@@ -1,12 +1,18 @@
 {
   "manifest_version": 3,
   "name": "AdBlock Pro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "High-performance ad blocker with advanced protection",
   
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "adblock-pro@akakisanadze.com",
+      "strict_min_version": "115.0"
+    }
+  },
+
   "permissions": [
     "declarativeNetRequest",
-    "declarativeNetRequestFeedback",
     "storage",
     "activeTab",
     "tabs",
@@ -63,6 +69,13 @@
   },
   
   "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/scriptlets.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
     {
       "matches": ["<all_urls>"],
       "js": ["content/content-script.js"],

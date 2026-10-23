@@ -6,11 +6,12 @@
 
 ## ✨ Features
 
-- **Network-Level Blocking:** Blocks 99% of ads and trackers before they even load using 997+ optimized rules.
-- **Visual Cleanliness:** Hides ad containers and placeholders using precise CSS injection (Brave-style).
-- **YouTube Ad Skipping:** Automatically detects and skips video ads on YouTube without manipulating video playback speed or quality.
-- **Privacy First:** Blocks invisible trackers and analytics scripts that monitor your browsing habits.
-- **Lightweight:** Minimal memory and CPU usage. No heavy background scripts.
+- **Network-Level Blocking:** Blocks 99%+ of ads and trackers before they even load using 24,000+ optimized rules from EasyList, EasyPrivacy, and Fanboy.
+- **Visual Cleanliness:** Hides ad containers and placeholders using precise CSS injection with automatic whitelist awareness.
+- **YouTube Hybrid Fast-Forward:** Instant auto-skipping and smart 16x fast-forward with audio muting and anti-adblock modal dismissal.
+- **Anti-Adblock Defeater:** MAIN-world scriptlet injection that neutralizes ad blocker detection scripts seamlessly.
+- **Privacy First:** Blocks invisible trackers, session recorders, and analytics scripts that monitor your browsing habits.
+- **Lightweight & High Performance:** Minimal memory and CPU footprint with zero console pollution and optimized Chrome event alarms.
 - **Open Source:** Transparent code, no hidden data collection.
 
 ## 🚀 Installation

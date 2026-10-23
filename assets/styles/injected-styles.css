@@ -1,212 +1,59 @@
 /* ============================================
    AdBlock Pro - Cosmetic Styles
-   Brave-style: Precise selectors only
    ============================================ */
 
-/* ============================================
-   GOOGLE ADS - Known ad containers
-   ============================================ */
+:root:not(.adblock-pro-disabled) :is(
+  /* Google Ads */
+  ins.adsbygoogle,
+  .adsbygoogle,
+  #google_ads_iframe_container,
+  .google-ad-container,
+  .google-ads,
+  div[id^="google_ads_iframe_"],
+  div[id^="div-gpt-ad-"],
 
-ins.adsbygoogle,
-.adsbygoogle,
-#google_ads_iframe_container,
-.google-ad-container,
-.google-ads,
-div[id^="google_ads_iframe_"],
-div[id^="div-gpt-ad-"] {
+  /* Common Ad Networks */
+  iframe[src*="doubleclick.net/adi/"],
+  iframe[src*="doubleclick.net/pfadx/"],
+  iframe[src*="googlesyndication.com/safeframe"],
+  iframe[src*="googleadservices.com"],
+  iframe[src*="googleads.g.doubleclick.net"],
+
+  /* Native Ads */
+  div[id^="taboola-"],
+  div[class^="taboola-"],
+  div[id^="outbrain_"],
+  div[class*="OUTBRAIN"],
+  div[id^="adnxs-"],
+  div[class*="criteo-"],
+
+  /* YouTube Ad Elements */
+  ytd-display-ad-renderer,
+  ytd-ad-slot-renderer,
+  #masthead-ad,
+  ytd-promoted-sparkles-web-renderer,
+  ytd-banner-promo-renderer,
+  ytd-mealbar-promo-renderer,
+  ytd-video-display-ad-renderer,
+  ytd-player-legacy-desktop-watch-ads-renderer,
+  ytd-in-feed-ad-layout-renderer,
+  ytd-in-feed-ad-layout-slot-renderer,
+  ytd-search-pyv-renderer,
+  ytd-promoted-video-renderer,
+  ytd-compact-promoted-video-renderer,
+  ytd-enforcement-message-view-model,
+  .ytp-ad-player-overlay,
+  .ytp-ad-player-overlay-instream-info,
+  .ytp-ad-player-overlay-instream-info-section,
+  .ytp-ad-module,
+  .ytp-ad-overlay-slot,
+  .ytp-ad-overlay-container,
+  .ytp-ad-text-overlay,
+  .ytp-ad-image-overlay,
+  .ytp-ad-action-interstitial,
+  .ytp-ad-action-interstitial-container,
+  ytd-shelf-renderer[is-ad],
+  ytd-reel-shelf-renderer[is-ad]
+) {
   display: none !important;
-}
-
-/* ============================================
-   YOUTUBE - Known ad elements only
-   ============================================ */
-
-ytd-display-ad-renderer,
-ytd-ad-slot-renderer,
-#masthead-ad,
-ytd-promoted-sparkles-web-renderer,
-ytd-banner-promo-renderer,
-ytd-mealbar-promo-renderer,
-ytd-video-display-ad-renderer,
-ytd-player-legacy-desktop-watch-ads-renderer,
-ytd-in-feed-ad-layout-renderer,
-ytd-search-pyv-renderer,
-ytd-promoted-video-renderer,
-ytd-compact-promoted-video-renderer {
-  display: none !important;
-}
-
-/* Hide anti-adblock enforcement */
-ytd-enforcement-message-view-model {
-  display: none !important;
-}
-
-/* ============================================
-   COMMON AD NETWORKS - Precise iframes only
-   ============================================ */
-
-iframe[src*="doubleclick.net/adi/"],
-iframe[src*="doubleclick.net/pfadx/"],
-iframe[src*="googlesyndication.com/safeframe"],
-iframe[src*="googleadservices.com"],
-iframe[src*="googleads.g.doubleclick.net"] {
-  display: none !important;
-}
-
-/* ============================================
-   NATIVE ADS - Known networks
-   ============================================ */
-
-div[id^="taboola-"],
-div[class^="taboola-"],
-div[id^="outbrain_"],
-div[class*="OUTBRAIN"] {
-  display: none !important;
-}
-
-/* ============================================
-   YOUTUBE - Enhanced Ad Blocking (2024)
-   ============================================ */
-
-/* Video player overlays */
-.ytp-ad-player-overlay-instream-info,
-.ytp-ad-player-overlay-instream-info-section,
-.ytp-ad-module,
-.ytp-ad-overlay-slot,
-.ytp-ad-text-overlay,
-.ytp-ad-image-overlay {
-  display: none !important;
-}
-
-/* New 2024 ad formats */
-ytd-in-feed-ad-layout-renderer,
-ytd-compact-promoted-video-renderer,
-ytd-promoted-sparkles-web-renderer,
-ytd-banner-promo-renderer,
-ytd-mealbar-promo-renderer,
-ytd-search-pyv-renderer,
-ytd-promoted-video-renderer,
-ytd-player-legacy-desktop-watch-ads-renderer {
-  display: none !important;
-}
-
-/* Ad attribution banners */
-.ytp-ad-player-overlay-attribution,
-.ytp-ad-overlay-attribution-container {
-  display: none !important;
-}
-
-/* Skip button containers (hide after click) */
-.ytp-ad-skip-button-container:has(button[style*="display: none"]) {
-  display: none !important;
-}
-
-/* Full-screen ad overlays */
-.ytp-ad-action-interstitial,
-.ytp-ad-action-interstitial-container {
-  display: none !important;
-}
-
-/* YouTube Shorts ads */
-ytd-shelf-renderer[is-ad],
-ytd-reel-shelf-renderer[is-ad] {
-  display: none !important;
-}
-
-/* Hide ad metadata in video lists */
-ytd-video-renderer:has([class*="ad-text"]),
-ytd-video-renderer:has([class*="sponsored"]) {
-  display: none !important;
-}
-
-/* ============================================
-   YOUTUBE - Preventive Skip Button Handling (2024)
-   
-   We DON'T hide skip buttons with CSS because:
-   1. JS auto-click handles skipping automatically
-   2. If JS fails, user should still be able to click manually
-   3. Hiding with CSS can break JS click detection
-   
-   The CSS below is just for ad containers, not skip buttons.
-   ============================================ */
-
-/* ============================================
-   YOUTUBE - Additional Ad Container Selectors
-   ============================================ */
-
-.ytp-ad-player-overlay,
-.ytp-ad-overlay-close-button,
-.ytp-ad-overlay-close-container,
-.ytp-ad-overlay-image,
-.ytp-ad-linear-display-item,
-ytd-in-feed-ad-layout-slot-renderer {
-display: none !important;
-}
-
-/* ============================================
- CUSTOM SKIP BUTTON (AdBlock Pro)
- ============================================ */
-
-#adblock-pro-custom-skip-button {
-position: absolute !important;
-bottom: 12px !important;
-right: 12px !important;
-z-index: 9999 !important;
-
-/* YouTube skip button styling */
-background-color: rgba(0, 0, 0, 0.6) !important;
-border: 1px solid rgba(255, 255, 255, 0.3) !important;
-border-radius: 2px !important;
-color: #fff !important;
-font-family: "Roboto", Arial, sans-serif !important;
-font-size: 12px !important;
-font-weight: 500 !important;
-padding: 8px 16px !important;
-cursor: pointer !important;
-text-transform: uppercase !important;
-letter-spacing: 0.5px !important;
-white-space: nowrap !important;
-
-/* Transitions */
-transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease !important;
-
-/* Visibility */
-display: block !important;
-visibility: visible !important;
-opacity: 1 !important;
-}
-
-#adblock-pro-custom-skip-button:hover {
-background-color: rgba(0, 0, 0, 0.8) !important;
-border-color: rgba(255, 255, 255, 0.5) !important;
-}
-
-#adblock-pro-custom-skip-button:active {
-transform: scale(0.98) !important;
-background-color: rgba(0, 0, 0, 0.9) !important;
-}
-
-/* Ensure the button is visible within the video player context */
-.html5-video-container #adblock-pro-custom-skip-button,
-#movie_player #adblock-pro-custom-skip-button,
-.ytp-ad-player-overlay #adblock-pro-custom-skip-button {
-position: absolute !important;
-bottom: 12px !important;
-right: 12px !important;
-}
-
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-#adblock-pro-custom-skip-button {
-  background-color: #000 !important;
-  border-color: #fff !important;
-  border-width: 2px !important;
-}
-}
-
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-#adblock-pro-custom-skip-button {
-  transition: none !important;
-}
 }
