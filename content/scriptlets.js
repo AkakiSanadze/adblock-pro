@@ -148,31 +148,8 @@
     } catch (_) {}
   });
 
-  // 4. YouTube specific anti-adblock neutralization & native player hooks
+  // 4. YouTube specific native player hooks in MAIN world
   if (window.location.hostname.includes('youtube.com')) {
-    // Intercept ytcfg if present or intercept its set calls
-    try {
-      const originalYtcfg = window.ytcfg;
-      Object.defineProperty(window, 'ytcfg', {
-        get: () => originalYtcfg,
-        set: (val) => {
-          if (val && typeof val.set === 'function') {
-            const origSet = val.set;
-            val.set = function (key, value) {
-              if (key === 'EXPERIMENT_FLAGS' && value) {
-                // Disable adblock detection experiments
-                value.web_enable_ab_testing = false;
-                value.web_ad_playback_enforcement = false;
-              }
-              return origSet.apply(this, arguments);
-            };
-          }
-          originalYtcfg = val;
-        },
-        configurable: true
-      });
-    } catch (_) {}
-
     // Native player skipAd & fast-forward in MAIN world
     const handleYouTubeInMainWorld = () => {
       const player = document.getElementById('movie_player') || document.querySelector('.html5-video-player');
