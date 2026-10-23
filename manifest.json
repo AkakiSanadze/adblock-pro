@@ -23,7 +23,8 @@
   "host_permissions": ["<all_urls>"],
   
   "background": {
-    "service_worker": "background/service-worker.js"
+    "service_worker": "background/service-worker.js",
+    "scripts": ["background/service-worker.js"]
   },
   
   "action": {
