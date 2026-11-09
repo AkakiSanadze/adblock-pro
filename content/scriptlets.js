@@ -150,37 +150,26 @@
 
   // 4. YouTube specific native player hooks in MAIN world
   if (window.location.hostname.includes('youtube.com')) {
-    // Native player skipAd & fast-forward in MAIN world
     const handleYouTubeInMainWorld = () => {
+      if (document.documentElement.classList.contains('adblock-pro-disabled')) return;
+
       const player = document.getElementById('movie_player') || document.querySelector('.html5-video-player');
       if (!player) return;
 
       const isAd = player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting');
-      if (isAd) {
-        // 1. Try native skipAd() API if provided by YouTube
-        if (typeof player.skipAd === 'function') {
-          try { player.skipAd(); } catch (_) {}
-        }
+      const hasAdUi = Boolean(
+        player.querySelector(
+          '.ytp-ad-player-overlay, .ytp-ad-player-overlay-layout, .ytp-ad-preview-container, .ytp-ad-skip-button-slot'
+        )
+      );
 
-        // 2. Fast forward and mute video in MAIN world
-        const video = player.querySelector('video') || document.querySelector('video');
-        if (video) {
-          try {
-            if (!video.muted) video.muted = true;
-            if (video.playbackRate !== 16.0) video.playbackRate = 16.0;
-            if (Number.isFinite(video.duration) && video.duration > 0) {
-              const target = Math.max(0, video.duration - 0.1);
-              if (video.currentTime < target) {
-                video.currentTime = target;
-              }
-            } else {
-              video.currentTime = 999999;
-            }
-          } catch (_) {}
-        }
+      if (isAd && hasAdUi && typeof player.skipAd === 'function') {
+        try {
+          player.skipAd();
+        } catch (_) {}
       }
     };
 
-    setInterval(handleYouTubeInMainWorld, 200);
+    setInterval(handleYouTubeInMainWorld, 250);
   }
 })();

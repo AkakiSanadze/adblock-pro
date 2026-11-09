@@ -16,6 +16,34 @@
   let previousMutedState = false;
   let attachedVideo = null;
   let playerObserver = null;
+  let mainVideoSrc = '';
+  let lastSeekedAdSrc = '';
+  let lastKnownMainTime = 0;
+  let currentVideoId = '';
+  let adDetectedAt = 0;
+
+  function getYouTubeVideoId() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.pathname.startsWith('/shorts/')) {
+        return url.pathname.split('/')[2] || '';
+      }
+      return url.searchParams.get('v') || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function syncVideoNavigationState() {
+    const vid = getYouTubeVideoId();
+    if (vid && vid !== currentVideoId) {
+      currentVideoId = vid;
+      lastKnownMainTime = 0;
+      mainVideoSrc = '';
+      lastSeekedAdSrc = '';
+      adDetectedAt = 0;
+    }
+  }
 
   // ============================================
   // Settings & Status Management
@@ -122,24 +150,46 @@
 
   function isAdCurrentlyActive(player) {
     if (!player) return false;
-    if (player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting')) {
-      return true;
-    }
-    if (document.querySelector('.ytp-ad-player-overlay, .ytp-ad-overlay-slot')) {
-      return true;
-    }
-    const adModule = document.querySelector('.ytp-ad-module');
-    if (adModule && adModule.childElementCount > 0) {
-      return true;
-    }
-    return false;
+    return (
+      player.classList.contains('ad-showing') ||
+      player.classList.contains('ad-interrupting')
+    );
   }
 
-  function accelerateAd(video) {
+  function hasActiveAdUi(player) {
+    if (!player) return false;
+    return Boolean(
+      player.querySelector(
+        '.ytp-ad-player-overlay, .ytp-ad-player-overlay-layout, .ytp-ad-preview-container, .ytp-ad-duration-remaining, .ytp-ad-simple-progress-bar, .ytp-ad-skip-button-slot'
+      )
+    );
+  }
+
+  function recordMainVideoState(video) {
+    if (!video || isAdPlaying) return;
+    syncVideoNavigationState();
+
+    if (video.currentSrc) {
+      mainVideoSrc = video.currentSrc;
+    }
+
+    if (
+      Number.isFinite(video.currentTime) &&
+      Number.isFinite(video.duration) &&
+      video.duration > 5 &&
+      video.currentTime < video.duration - 2
+    ) {
+      lastKnownMainTime = video.currentTime;
+    }
+  }
+
+  function accelerateAd(video, player) {
     if (!video) return;
+    syncVideoNavigationState();
 
     if (!isAdPlaying) {
       isAdPlaying = true;
+      adDetectedAt = Date.now();
       // Save original user state before tampering
       previousPlaybackRate = (video.playbackRate && video.playbackRate > 0 && video.playbackRate <= 2)
         ? video.playbackRate
@@ -157,26 +207,57 @@
       video.playbackRate = 16.0;
     }
 
-    // Jump to the end if duration is valid and finite
-    if (Number.isFinite(video.duration) && video.duration > 0) {
-      const nearEnd = Math.max(0, video.duration - 0.1);
+    // Immediately attempt to click any available skip button first
+    if (tryClickAnySkipButton()) {
+      return;
+    }
+
+    // Only seek currentTime once per confirmed ad stream to avoid seeking main video
+    const currentSrc = video.currentSrc || '';
+    const adElapsedMs = Date.now() - adDetectedAt;
+    const isConfirmedAdStream =
+      adElapsedMs >= 150 &&
+      hasActiveAdUi(player) &&
+      currentSrc !== '' &&
+      currentSrc !== mainVideoSrc &&
+      currentSrc !== lastSeekedAdSrc;
+
+    if (
+      isConfirmedAdStream &&
+      video.readyState >= 1 &&
+      Number.isFinite(video.duration) &&
+      video.duration > 0.5
+    ) {
+      const nearEnd = Math.max(0, video.duration - 0.2);
       if (video.currentTime < nearEnd) {
+        lastSeekedAdSrc = currentSrc;
         video.currentTime = nearEnd;
       }
     }
-
-    // Immediately attempt to click any available skip button
-    tryClickAnySkipButton();
   }
 
   function restoreNormalVideo() {
     if (!isAdPlaying) return;
     isAdPlaying = false;
+    adDetectedAt = 0;
 
     const video = document.querySelector('video');
     if (video) {
       video.playbackRate = previousPlaybackRate || 1.0;
       video.muted = previousMutedState;
+
+      // Safety net: if main video was accidentally seeked to the end during stream transition, rewind it
+      if (
+        Number.isFinite(video.duration) &&
+        video.duration > 5 &&
+        video.currentTime >= video.duration - 2 &&
+        lastKnownMainTime < video.duration - 5
+      ) {
+        video.currentTime = lastKnownMainTime;
+        if (video.paused) {
+          video.play().catch(() => {});
+        }
+      }
     }
   }
 
@@ -224,10 +305,13 @@
     const video = document.querySelector('video');
 
     if (player && isAdCurrentlyActive(player)) {
-      accelerateAd(video);
+      accelerateAd(video, player);
       dismissAntiAdblockModals();
-    } else if (isAdPlaying) {
-      restoreNormalVideo();
+    } else {
+      if (isAdPlaying) {
+        restoreNormalVideo();
+      }
+      recordMainVideoState(video);
     }
 
     // Always dismiss static/modal banners on page
@@ -243,9 +327,12 @@
       if (isYouTube && isProtectionActive) {
         const player = document.querySelector('#movie_player') || document.querySelector('.html5-video-player');
         if (player && isAdCurrentlyActive(player)) {
-          accelerateAd(video);
-        } else if (isAdPlaying) {
-          restoreNormalVideo();
+          accelerateAd(video, player);
+        } else {
+          if (isAdPlaying) {
+            restoreNormalVideo();
+          }
+          recordMainVideoState(video);
         }
       }
     });

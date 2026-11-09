@@ -24,6 +24,7 @@ yarn-error.log
 *.pem
 dist/
 build/
+_metadata/
 
 # Local configuration
 config.local.json
